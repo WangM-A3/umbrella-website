@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 
 const products = [
   { id: 'trade-engine', name: 'Trade Engine', category: '外贸核心', price: '¥50-500万/年', desc: '全链路AI外贸决策OS' },
@@ -7,6 +6,7 @@ const products = [
   { id: 'v6-security', name: 'V6.0 AI安全治理', category: '合规安全', price: '¥30-300万/年', desc: '8大算法×5层防御' },
   { id: 'boss-ip', name: 'BOSS IP Factory', category: '内容创意', price: '¥10-30万/年', desc: '15分钟录制AI出视频' },
   { id: 'platform-kernel', name: 'Platform Kernel', category: '平台基础设施', price: '¥50-200万/年', desc: 'Agent编排+语义层' },
+  { id: 'mge-browser', name: 'MGE Browser', category: '平台基础设施', price: 'POC ¥29,800起', desc: '受治理Agent执行层 · 真实登录态 · 人工确认 · 审计验签' },
   { id: 'workbuddy', name: 'WorkBuddy', category: '企业AI辅助', price: '¥3-15万/年', desc: '企业AI办公助手' },
   { id: 'ai-os', name: 'AI-OS', category: '行业方案', price: '¥5-500万', desc: '5层决策闭环' },
   { id: 'short-drama', name: 'AI短剧制作', category: '内容创意', price: '¥3-20万/项目', desc: 'AI驱动的短剧全流程' },
@@ -31,7 +31,7 @@ export default function ProductsPage() {
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         {products.map(p => (
-          <Link key={p.id} href={"/product_detail.html?id=" + p.id} className="glass rounded-2xl p-6 border border-white/5 hover:border-[#00f0ff]/30 transition-all hover:-translate-y-1 no-underline block">
+          <a key={p.id} href={"/product_detail.html?id=" + p.id} className="glass rounded-2xl p-6 border border-white/5 hover:border-[#00f0ff]/30 transition-all hover:-translate-y-1 no-underline block">
             <div className="flex justify-between items-start mb-3">
               <span className="text-xs px-2 py-1 bg-[#00f0ff]/10 text-[#00f0ff] rounded">{p.category}</span>
               <span className="text-xs text-gray-500">{p.price}</span>
@@ -39,7 +39,7 @@ export default function ProductsPage() {
             <h3 className="text-lg font-bold text-white mb-1">{p.name}</h3>
             <p className="text-sm text-gray-400">{p.desc}</p>
             <div className="mt-4 text-[#00f0ff] text-sm">查看详情 →</div>
-          </Link>
+          </a>
         ))}
       </div>
     </main>

@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MGE Browser · 受治理 Agent 执行层</title>
+    <meta
+      name="description"
+      content="MGE Browser 是面向 B2B 出海团队与 Agent 开发者的受治理浏览器执行层：真实登录态、确定性回放、人工确认、审计验签与私有化 POC。"
+    />
+    <meta name="theme-color" content="#080d20" />
+    <style>
+      :root {
+        --bg: #080d20;
+        --panel: #0f1730;
+        --panel-2: #111c3a;
+        --line: rgba(149, 177, 255, 0.16);
+        --line-strong: rgba(0, 240, 255, 0.34);
+        --text: #f5f8ff;
+        --muted: #95a4c6;
+        --cyan: #00f0ff;
+        --mint: #44ddb4;
+        --amber: #ffbf69;
+        --pink: #ff72ae;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+        line-height: 1.55;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .notice {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        padding: 8px 18px;
+        border-bottom: 1px solid rgba(255, 191, 105, 0.34);
+        background: #251b0d;
+        color: #ffd79e;
+        text-align: center;
+        font: 700 11px/1.4 "Cascadia Code", Consolas, monospace;
+        letter-spacing: 0.04em;
+      }
+      .nav {
+        height: 66px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(8, 13, 32, 0.94);
+      }
+      .nav-inner {
+        display: flex;
+        width: min(1120px, calc(100% - 36px));
+        height: 100%;
+        margin: 0 auto;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+      }
+      .brand-mark {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border: 1px solid var(--line-strong);
+        border-radius: 7px;
+        color: var(--cyan);
+        font: 800 11px/1 "Cascadia Code", Consolas, monospace;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .nav-links a:hover {
+        color: var(--cyan);
+      }
+      .hero {
+        padding: 80px 0 34px;
+        border-bottom: 1px solid var(--line);
+        background:
+          linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+          var(--bg);
+        background-size: 44px 44px;
+      }
+      .container {
+        width: min(1120px, calc(100% - 36px));
+        margin: 0 auto;
+      }
+      .eyebrow {
+        color: var(--cyan);
+        font: 700 11px/1.5 "Cascadia Code", Consolas, monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      h1 {
+        max-width: 880px;
+        margin: 16px 0 18px;
+        font-size: clamp(40px, 7vw, 78px);
+        line-height: 1.03;
+        letter-spacing: -0.035em;
+      }
+      .hero-copy {
+        max-width: 780px;
+        margin: 0;
+        color: #bdc9e8;
+        font-size: clamp(17px, 2vw, 22px);
+      }
+      .hero-badges,
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 26px;
+      }
+      .badge {
+        padding: 7px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(15, 23, 48, 0.72);
+        color: #b9c8e8;
+        font-size: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        min-height: 44px;
+        padding: 0 19px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: var(--cyan);
+        color: #061019;
+        font-size: 14px;
+        font-weight: 800;
+      }
+      .btn.secondary {
+        background: transparent;
+        color: #d6e2ff;
+        border-color: var(--line);
+      }
+      .hero-visual {
+        margin: 38px 0 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0b1228;
+      }
+      .hero-visual img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .band {
+        padding: 64px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .band.alt {
+        background: #0b1228;
+      }
+      .section-head {
+        display: flex;
+        margin-bottom: 30px;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      h2 {
+        max-width: 760px;
+        margin: 8px 0 0;
+        font-size: clamp(28px, 4vw, 46px);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+      }
+      .section-head p {
+        max-width: 520px;
+        margin: 0;
+        color: var(--muted);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+      .metric {
+        min-height: 148px;
+        padding: 22px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: rgba(15, 23, 48, 0.56);
+      }
+      .metric strong {
+        display: block;
+        color: var(--cyan);
+        font: 800 clamp(28px, 4vw, 44px)/1.1 "Cascadia Code", Consolas, monospace;
+      }
+      .metric span {
+        display: block;
+        margin-top: 10px;
+        color: #c8d4ef;
+        font-size: 13px;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .step {
+        min-height: 220px;
+        padding: 24px;
+        background: var(--panel);
+      }
+      .step + .step {
+        border-left: 1px solid var(--line);
+      }
+      .step b {
+        display: block;
+        color: var(--amber);
+        font: 800 12px/1 "Cascadia Code", Consolas, monospace;
+      }
+      .step h3 {
+        margin: 40px 0 10px;
+        font-size: 20px;
+      }
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .capability-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .capability {
+        min-height: 210px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(15, 23, 48, 0.56);
+      }
+      .capability h3 {
+        margin: 0 0 12px;
+        color: #f5f8ff;
+        font-size: 18px;
+      }
+      .capability p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .poc {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+        gap: 36px;
+        align-items: start;
+      }
+      .price {
+        margin: 20px 0 0;
+        font: 800 clamp(34px, 5vw, 56px)/1.1 "Cascadia Code", Consolas, monospace;
+        color: var(--mint);
+      }
+      .price small {
+        display: block;
+        margin-top: 10px;
+        color: var(--muted);
+        font: 500 13px/1.5 Inter, "Microsoft YaHei UI", sans-serif;
+      }
+      .checklist {
+        display: grid;
+        gap: 10px;
+        margin: 24px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .checklist li {
+        position: relative;
+        padding-left: 24px;
+        color: #c9d5ee;
+      }
+      .checklist li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--mint);
+        font-weight: 900;
+      }
+      .contact {
+        padding: 24px;
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        background: var(--panel-2);
+      }
+      .contact h3 {
+        margin: 0 0 10px;
+        font-size: 22px;
+      }
+      .contact p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+      .contact-row {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .contact-row input,
+      .contact-row textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #080f24;
+        color: #f5f8ff;
+        padding: 12px 13px;
+        font: inherit;
+      }
+      .contact-row button {
+        min-height: 44px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--cyan);
+        color: #061019;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .boundary {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 32px;
+      }
+      .boundary-copy {
+        color: var(--muted);
+      }
+      .boundary-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .boundary-list li {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: #c6d2ec;
+        font-size: 13px;
+      }
+      footer {
+        padding: 32px 0 48px;
+        color: #7181a4;
+        font-size: 12px;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @media (max-width: 900px) {
+        .metrics,
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .step:nth-child(3) {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .step:nth-child(4) {
+          border-top: 1px solid var(--line);
+        }
+        .capability-grid,
+        .boundary-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .poc,
+        .boundary {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 620px) {
+        .nav-links a:not(:last-child) {
+          display: none;
+        }
+        .hero {
+          padding-top: 54px;
+        }
+        .metrics,
+        .steps,
+        .capability-grid,
+        .boundary-list {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .step + .step {
+          border-top: 1px solid var(--line);
+          border-left: 0;
+        }
+        .footer-inner {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="notice">流程演示版 / 样例数据 / 不构成交易要约</div>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">N</span>
+          <span>NEXUS</span>
+        </a>
+        <div class="nav-links">
+          <a href="/products/">产品矩阵</a>
+          <a href="#verified">验证结果</a>
+          <a href="#poc">7 天 POC</a>
+          <a href="/#contact">联系团队</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="container">
+        <div class="eyebrow">Governed Agent Execution Layer</div>
+        <h1>MGE Browser</h1>
+        <p class="hero-copy">
+          给 AI 一个能进入真实登录态后台、但必须守规矩的执行层。真实页面执行、委托权限、人工确认、哈希链回执与 Ed25519 审计验签，全部在一个受控运行时里完成。
+        </p>
+        <div class="hero-badges">
+          <span class="badge">授权登录态</span>
+          <span class="badge">AXTree + DOMSnapshot</span>
+          <span class="badge">破坏性动作人工确认</span>
+          <span class="badge">Runtime MCP</span>
+          <span class="badge">mge.audit.bundle.v3</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#poc">申请 7 天受控 POC</a>
+          <a class="btn secondary" href="/product_detail.html?id=mge-browser">查看产品参数</a>
+        </div>
+        <figure class="hero-visual">
+          <img
+            src="./mge-browser-poc.png"
+            width="1080"
+            height="1350"
+            alt="MGE Browser 受治理 Agent 执行层产品海报"
+          />
+        </figure>
+      </div>
+    </header>
+
+    <main>
+      <section class="band" id="verified">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">POC.19 · Measured Evidence</div>
+              <h2>先看已验证的结果，再谈生产级。</h2>
+            </div>
+            <p>
+              数据来自 MGE 客户包在 TemoLink 与 `/buyer` 授权登录态下的实机验收。未经验证的目标环境项不包装成已完成。
+            </p>
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <strong>82/82</strong>
+              <span>TemoLink 中文选品页混合语义探针可解析标记。</span>
+            </div>
+            <div class="metric">
+              <strong>0</strong>
+              <span>询盘提交被人工拒绝后，站点 API 写入请求次数。</span>
+            </div>
+            <div class="metric">
+              <strong>55/55</strong>
+              <span>连续 3 次采样中保持稳定的语义锚点键，漂移率 0。</span>
+            </div>
+            <div class="metric">
+              <strong>3002/3002</strong>
+              <span>客户版 POC 包文件校验通过，0 凭据与运行数据文件。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Execution Contract</div>
+              <h2>从看见页面，到留下可验证证据。</h2>
+            </div>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <b>01 / OBSERVE</b>
+              <h3>混合感知</h3>
+              <p>AXTree 优先，DOMSnapshot 补全。生成稳定 markId，拒绝像素坐标输入。</p>
+            </article>
+            <article class="step">
+              <b>02 / GOVERN</b>
+              <h3>委托与门禁</h3>
+              <p>delegationId 绑定 Agent、任务、域名、动作和 TTL；越权能力运行前即拒绝。</p>
+            </article>
+            <article class="step">
+              <b>03 / CONFIRM</b>
+              <h3>人工确认</h3>
+              <p>破坏性动作逐次生成 confirmationId。不支持一次批准、后续静默复放。</p>
+            </article>
+            <article class="step">
+              <b>04 / AUDIT</b>
+              <h3>取证验签</h3>
+              <p>回执、事件、探针、Bundle 与 Observe Cache 指标进入 v3 审计包，可离线验签。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Core Capabilities</div>
+              <h2>不是更聪明的聊天侧栏，是可管、可停、可追溯的执行层。</h2>
+            </div>
+          </div>
+          <div class="capability-grid">
+            <article class="capability">
+              <h3>真实登录态与多账号隔离</h3>
+              <p>独立 Profile 与真实页面会话，客户自行登录；FDE 不需要也不保存账号密码。</p>
+            </article>
+            <article class="capability">
+              <h3>Runtime MCP</h3>
+              <p>外部 Agent 通过托管 API Key 访问本地 MCP 工具，按作用域过滤，轮换和撤销立即失效。</p>
+            </article>
+            <article class="capability">
+              <h3>Action Bundle</h3>
+              <p>动作序列声明 capability 与停止条件；断言失败立即停止，确认后权限即时撤销。</p>
+            </article>
+            <article class="capability">
+              <h3>Observe Cache 门控</h3>
+              <p>新技能在影子模式通过统计门控后才允许重放；markId 漂移标记 stale 并回退 observe。</p>
+            </article>
+            <article class="capability">
+              <h3>审计包 v3</h3>
+              <p>回执链和事件链双哈希链，Ed25519 公钥签名与 SPKI 指纹固定，篡改自动拒绝。</p>
+            </article>
+            <article class="capability">
+              <h3>私有化交付路径</h3>
+              <p>客户版 ZIP、独立 Profile、Helm/Redis 部署工具链已具备；目标环境项仍按验收矩阵推进。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band alt" id="poc">
+        <div class="container poc">
+          <div>
+            <div class="eyebrow">7-Day Paid POC</div>
+            <h2>先跑一个真实场景，再决定是否转正。</h2>
+            <div class="price">
+              ¥29,800–49,800
+              <small>建议单节点 POC 锚点：实施费 + 一个授权场景 + 联合验收。转正后按年度 License、节点、坐席或调用量报价。</small>
+            </div>
+            <ul class="checklist">
+              <li>客户版 ZIP 部署、版本与校验和核对</li>
+              <li>一个授权 `/buyer` 或后台场景的只读任务</li>
+              <li>一项破坏性动作的人工确认与拒绝演练</li>
+              <li>v3 审计包导出、公钥固定与离线验签</li>
+              <li>FDE 联合验收报告与下一阶段边界清单</li>
+            </ul>
+          </div>
+          <aside class="contact">
+            <h3>预约 MGE 受控执行层 POC</h3>
+            <p>留下公司、联系人和场景，我们会先确认账号授权、数据边界与验收标准。</p>
+            <form action="https://formsubmit.co/contact@yunlvtech.cn" method="POST">
+              <input type="hidden" name="_subject" value="MGE Browser 7天受控 POC 咨询" />
+              <input type="hidden" name="_captcha" value="false" />
+              <div class="contact-row">
+                <input name="company" placeholder="公司名称 *" required />
+                <input name="contact" placeholder="联系人 *" required />
+                <input name="contact_info" placeholder="邮箱或微信 *" required />
+                <textarea name="scenario" rows="3" placeholder="希望接入的网站与场景"></textarea>
+                <button type="submit">提交 POC 咨询</button>
+              </div>
+            </form>
+            <div class="contact-row">
+              <a class="btn secondary" href="mailto:contact@yunlvtech.cn?subject=MGE%20Browser%207%E5%A4%A9%E5%8F%97%E6%8E%A7%20POC">直接发邮件</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container boundary">
+          <div class="boundary-copy">
+            <div class="eyebrow">Honest Boundary</div>
+            <h2>我们把边界写在文档里。</h2>
+            <p>
+              MGE 目前是高质量客户 POC，不对外宣称 0.4.0 GA。以下目标环境项继续标记 skipped，直到在客户真实环境取得证据。
+            </p>
+          </div>
+          <ul class="boundary-list">
+            <li>真实公网 OIDC IdP</li>
+            <li>公网多租户 MCP + TLS</li>
+            <li>独立第二方审计互验</li>
+            <li>Live Redis 共享配额</li>
+            <li>Docker 镜像真实构建</li>
+            <li>K8s apply / rollout</li>
+            <li>CNI 零出站实际阻断</li>
+            <li>物理数据驻留</li>
+            <li>Playwright 生产集群</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>© 2026 NEXUS · 杭州云旅科技 · MGE Browser</span>
+        <span>流程演示版 / 样例数据 / 不构成交易要约</span>
+      </div>
+    </footer>
+  </body>
+</html>
