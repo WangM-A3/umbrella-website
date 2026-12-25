@@ -886,6 +886,7 @@
             const related = getRelatedProducts(product.relatedIds || []);
 
             let html = `
+                ${product.id === 'mge-browser' ? `<div style="margin:0 0 18px;padding:10px 14px;border:1px solid rgba(255,191,105,.35);border-radius:10px;background:rgba(255,191,105,.08);color:#ffd79e;font-size:0.85rem;font-weight:700;letter-spacing:.02em;">流程演示版 / 样例数据 / 不构成交易要约</div>` : ''}
                 <!-- 头部 -->
                 <div class="product-header">
                     <div class="left">
@@ -901,7 +902,9 @@
 
                 <!-- 操作按钮 -->
                 <div class="action-bar">
-                    <button class="btn-primary" onclick="alert('已记录咨询意向，销售将联系您')">📞 立即咨询</button>
+                    ${product.id === 'mge-browser'
+                        ? `<a class="btn-primary" href="/mge-browser/#poc" style="text-decoration:none;display:inline-block">📞 预约 7 天受控 POC</a>`
+                        : `<button class="btn-primary" onclick="alert('已记录咨询意向，销售将联系您')">📞 立即咨询</button>`}
                     <!-- 有独立产品页的产品（当前只有 AI 数字音乐人）给一个直达入口；
                          其余产品是模板详情页，没有 page 字段就不显示。 -->
                     ${product.page ? `<a class="btn-secondary" href="${product.page}" style="text-decoration:none;display:inline-block">📄 完整产品介绍</a>` : ''}

@@ -138,6 +138,14 @@ try {
     );
     const detail = await page.evaluate(() => ({
       hasMge: (document.body.innerText || "").includes("MGE Browser"),
+      hasNotice: (document.body.innerText || "").includes(
+        "流程演示版 / 样例数据 / 不构成交易要约",
+      ),
+      pocCta: [...document.querySelectorAll("a")].some(
+        (link) =>
+          link.getAttribute("href") === "/mge-browser/#poc" &&
+          link.textContent.includes("预约 7 天受控 POC"),
+      ),
       fullPageLink: [...document.querySelectorAll("a")].some(
         (link) =>
           link.getAttribute("href") === "/mge-browser/" &&
@@ -173,6 +181,8 @@ const passed = reports.every(
     report.products.hasMge &&
     !report.products.overflow &&
     report.detail.hasMge &&
+    report.detail.hasNotice &&
+    report.detail.pocCta &&
     report.detail.fullPageLink &&
     !report.detail.overflow &&
     report.consoleErrors.length === 0 &&
