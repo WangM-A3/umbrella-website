@@ -566,7 +566,7 @@
     </style>
   </head>
   <body>
-    <div class="notice">MGE Browser 客户 POC 版 0.3.0-poc.19 · Windows x64 · 目标环境 9 项仍待验收</div>
+    <div class="notice">MGE Browser 客户 POC 版 0.3.0-poc.20 · Windows x64 · 单节点远程控制已验证</div>
     <nav class="nav">
       <div class="nav-inner">
         <a class="brand" href="/">
@@ -595,10 +595,11 @@
           <span class="badge">AXTree + DOMSnapshot</span>
           <span class="badge">破坏性动作人工确认</span>
           <span class="badge">Runtime MCP</span>
+          <span class="badge">浏览器远程控制</span>
           <span class="badge">mge.audit.bundle.v3</span>
         </div>
         <div class="actions">
-          <a class="btn" href="https://github.com/WangM-A3/umbrella-website/releases/download/mge-browser-v0.3.0-poc.19/MGE-Browser-0.3.0-poc.19-win-x64.zip" target="_blank" rel="noopener">下载 Windows 客户版</a>
+          <a class="btn" href="https://github.com/WangM-A3/umbrella-website/releases/download/mge-browser-v0.3.0-poc.20/MGE-Browser-0.3.0-poc.20-win-x64.zip" target="_blank" rel="noopener">下载 Windows 客户版</a>
           <a class="btn secondary" href="https://select.silicon-army.cn/global?lang=zh" target="_blank" rel="noopener">打开实测站点</a>
           <a class="btn secondary" href="/product_detail.html?id=mge-browser">查看产品参数</a>
         </div>
@@ -639,7 +640,7 @@
               <span>连续 3 次采样中保持稳定的语义锚点键，漂移率 0。</span>
             </div>
             <div class="metric">
-              <strong>3002/3002</strong>
+              <strong>3007/3007</strong>
               <span>客户版 POC 包文件校验通过，0 凭据与运行数据文件。</span>
             </div>
           </div>
@@ -759,12 +760,12 @@
               <p>外部 Agent 通过托管 API Key 访问本地 MCP 工具，按作用域过滤，轮换和撤销立即失效。</p>
             </article>
             <article class="capability">
-              <h3>Action Bundle</h3>
-              <p>动作序列声明 capability 与停止条件；断言失败立即停止，确认后权限即时撤销。</p>
+              <h3>Action Bundle + Observe Cache</h3>
+              <p>动作序列声明 capability 与停止条件；markId 漂移标记 stale 并回退 observe，确认后权限即时撤销。</p>
             </article>
             <article class="capability">
-              <h3>Observe Cache 门控</h3>
-              <p>新技能在影子模式通过统计门控后才允许重放；markId 漂移标记 stale 并回退 observe。</p>
+              <h3>浏览器远程控制</h3>
+              <p>单节点 Web 控制台：强令牌登录、MJPEG 实时画面、远程导航、鼠标/键盘/中文输入与滚动。</p>
             </article>
             <article class="capability">
               <h3>审计包 v3</h3>
@@ -843,7 +844,7 @@
     <footer>
       <div class="container footer-inner">
         <span>© 2026 NEXUS · 杭州云旅科技 · MGE Browser</span>
-        <span>客户 POC 版 0.3.0-poc.19 · <a href="/mge-browser/#poc">预约受控 POC</a></span>
+        <span>客户 POC 版 0.3.0-poc.20 · <a href="/mge-browser/#poc">预约受控 POC</a></span>
       </div>
     </footer>
     <script>

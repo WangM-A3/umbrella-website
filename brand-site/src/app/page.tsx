@@ -13,7 +13,7 @@ const ParticleBackground = dynamic(() => import("@/components/ParticleBackground
    { id: "v6-security", icon: "🛡️", name: "V6.0 AI 安全治理平台", desc: "8大算法×5层防御 · 人格塑造 · AIP国标", price: "¥30-300万/年", cat: "合规安全" },
    { id: "boss-ip", icon: "🎬", name: "BOSS IP Factory", desc: "15分钟录制AI出视频 · 多平台发布 · 线索追踪", price: "¥10-30万/年", cat: "内容创意" },
    { id: "platform-kernel", icon: "⚙️", name: "Platform Kernel", desc: "Agent编排+本体+模板 · 语义层 · 结果计价", price: "¥50-200万/年", cat: "平台基础设施" },
-   { id: "mge-browser", icon: "🧭", name: "MGE Browser", desc: "受治理Agent执行层 · 真实登录态 · 人工确认 · 审计验签", price: "POC ¥29,800起", cat: "平台基础设施" },
+   { id: "mge-browser", icon: "🧭", name: "MGE Browser", desc: "受治理Agent执行层 · 浏览器远程控制 · 人工确认 · 审计验签", price: "POC ¥29,800起", cat: "平台基础设施" },
    { id: "workbuddy", icon: "💈", name: "WorkBuddy", desc: "企业AI办公助手 · 智能报价 · 远程操控PC · 录制自动化", price: "¥3-15万/年", cat: "企业AI辅助" },
    { id: "ai-os", icon: "🏥", name: "AI-OS", desc: "5层决策闭环 · L1-L5全链路 · ROI量化", price: "¥5-500万", cat: "行业方案" },
    { id: "short-drama", icon: "🎯", name: "AI短剧制作", desc: "AI驱动的短剧全流程 · 剧本→场景→成片", price: "¥3-20万/项目", cat: "内容创意" },

@@ -833,7 +833,7 @@
             page: '/mge-browser/',
             category: '平台基础设施',
             name: 'MGE Browser',
-            desc: '受治理 Agent 执行层 · 真实登录态 · 人工确认 · 审计验签',
+            desc: '受治理 Agent 执行层 · 浏览器远程控制 · 真实登录态 · 人工确认 · 审计验签',
             price: 'POC ¥29,800起',
             tags: ['Agent执行', '真实登录态', '人机确认', '私有化'],
             hasApi: false,
@@ -841,7 +841,7 @@
                 { number: '82/82', label: '实站可解析标记' },
                 { number: '0', label: '拒绝后写入次数' },
                 { number: 'v3', label: 'Ed25519 审计包' },
-                { number: '3002/3002', label: '客户包校验' }
+                { number: '3007/3007', label: '客户包校验' }
             ],
             capabilities: [
                 { title: '授权登录态执行', desc: '在客户授权下进入真实后台页面，不绕过登录、验证码或风控' },
@@ -849,6 +849,7 @@
                 { title: '人工确认 fail-closed', desc: '删除、支付、提交、外发等动作必须逐次确认，拒绝即停止' },
                 { title: '审计取证与验签', desc: '委托、回执、页面快照摘要进入哈希链与 Ed25519 公钥签名审计包' },
                 { title: 'Runtime MCP 接入', desc: '外部 Agent 通过本地 MCP 调用只读工具和受控 Action Bundle' },
+                { title: '单节点远程控制', desc: '强令牌登录、MJPEG 实时画面、远程导航、鼠标/键盘/中文输入/滚动与审计事件' },
                 { title: 'Observe Cache 门控', desc: '记录 markId 漂移率；锚点失效自动回退 observe 并标记 stale' }
             ],
             scenario: '跨境团队与 Agent 开发者：让外部 Agent 在授权登录态下读取证据、执行受控任务，破坏性动作逐次人工确认，全程可追溯、可验签。',
@@ -886,7 +887,7 @@
             const related = getRelatedProducts(product.relatedIds || []);
 
             let html = `
-                ${product.id === 'mge-browser' ? `<div style="margin:0 0 18px;padding:10px 14px;border:1px solid rgba(0,240,255,.35);border-radius:10px;background:rgba(0,240,255,.06);color:#9eefff;font-size:0.85rem;font-weight:700;letter-spacing:.02em;">MGE Browser 客户 POC 版 0.3.0-poc.19 · 已实站验证 · 目标环境 9 项仍待验收</div>` : ''}
+                ${product.id === 'mge-browser' ? `<div style="margin:0 0 18px;padding:10px 14px;border:1px solid rgba(0,240,255,.35);border-radius:10px;background:rgba(0,240,255,.06);color:#9eefff;font-size:0.85rem;font-weight:700;letter-spacing:.02em;">MGE Browser 客户 POC 版 0.3.0-poc.20 · 单节点远程控制已验证 · 目标环境 9 项仍待验收</div>` : ''}
                 <!-- 头部 -->
                 <div class="product-header">
                     <div class="left">

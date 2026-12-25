@@ -6,7 +6,7 @@ const products = [
   { id: 'v6-security', name: 'V6.0 AI安全治理', category: '合规安全', price: '¥30-300万/年', desc: '8大算法×5层防御' },
   { id: 'boss-ip', name: 'BOSS IP Factory', category: '内容创意', price: '¥10-30万/年', desc: '15分钟录制AI出视频' },
   { id: 'platform-kernel', name: 'Platform Kernel', category: '平台基础设施', price: '¥50-200万/年', desc: 'Agent编排+语义层' },
-  { id: 'mge-browser', name: 'MGE Browser', category: '平台基础设施', price: 'POC ¥29,800起', desc: '受治理Agent执行层 · 真实登录态 · 人工确认 · 审计验签' },
+  { id: 'mge-browser', name: 'MGE Browser', category: '平台基础设施', price: 'POC ¥29,800起', desc: '受治理Agent执行层 · 浏览器远程控制 · 人工确认 · 审计验签' },
   { id: 'workbuddy', name: 'WorkBuddy', category: '企业AI辅助', price: '¥3-15万/年', desc: '企业AI办公助手' },
   { id: 'ai-os', name: 'AI-OS', category: '行业方案', price: '¥5-500万', desc: '5层决策闭环' },
   { id: 'short-drama', name: 'AI短剧制作', category: '内容创意', price: '¥3-20万/项目', desc: 'AI驱动的短剧全流程' },

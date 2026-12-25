@@ -116,7 +116,9 @@ try {
         (link) =>
           link.href.includes(
             "github.com/WangM-A3/umbrella-website/releases/download",
-          ) && link.textContent.includes("下载 Windows 客户版"),
+          ) &&
+          link.href.includes("mge-browser-v0.3.0-poc.20") &&
+          link.textContent.includes("下载 Windows 客户版"),
       ),
       externalSiteLink: [...document.querySelectorAll("a")].some(
         (link) =>
@@ -179,7 +181,7 @@ try {
     const detail = await page.evaluate(() => ({
       hasMge: (document.body.innerText || "").includes("MGE Browser"),
       hasPocStatus: (document.body.innerText || "").includes(
-        "MGE Browser 客户 POC 版 0.3.0-poc.19",
+        "MGE Browser 客户 POC 版 0.3.0-poc.20",
       ),
       oldDisclaimerAbsent: !(document.body.innerText || "").includes(
         "流程演示版 / 样例数据 / 不构成交易要约",
@@ -220,7 +222,7 @@ const passed = reports.every(
   (report) =>
     report.landing.title.includes("MGE Browser") &&
     report.landing.statusBar.includes(
-      "MGE Browser 客户 POC 版 0.3.0-poc.19",
+      "MGE Browser 客户 POC 版 0.3.0-poc.20",
     ) &&
     report.landing.heading === "MGE Browser" &&
     report.landing.imageLoaded &&
