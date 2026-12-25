@@ -45,9 +45,9 @@
         top: 0;
         z-index: 50;
         padding: 8px 18px;
-        border-bottom: 1px solid rgba(255, 191, 105, 0.34);
-        background: #251b0d;
-        color: #ffd79e;
+        border-bottom: 1px solid rgba(0, 240, 255, 0.28);
+        background: #0a1730;
+        color: #9eefff;
         text-align: center;
         font: 700 11px/1.4 "Cascadia Code", Consolas, monospace;
         letter-spacing: 0.04em;
@@ -347,6 +347,142 @@
         font-weight: 800;
         cursor: pointer;
       }
+      .sandbox-grid {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.75fr) minmax(0, 1.25fr);
+        gap: 20px;
+      }
+      .sandbox-panel {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(15, 23, 48, 0.78);
+      }
+      .sandbox-panel h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      .sandbox-panel > p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .sandbox-field {
+        display: grid;
+        gap: 7px;
+        margin-bottom: 14px;
+        color: #c8d4ef;
+        font-size: 13px;
+      }
+      .sandbox-field select,
+      .sandbox-field input {
+        width: 100%;
+        min-height: 42px;
+        padding: 0 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #080f24;
+        color: #f5f8ff;
+        font: inherit;
+      }
+      .sandbox-panel .btn {
+        width: 100%;
+        cursor: pointer;
+      }
+      .sandbox-result-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .sandbox-decision {
+        display: inline-flex;
+        min-height: 30px;
+        padding: 0 11px;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        font: 700 11px/1 "Cascadia Code", Consolas, monospace;
+      }
+      .sandbox-decision.allowed {
+        border-color: rgba(68, 221, 180, 0.42);
+        background: rgba(68, 221, 180, 0.08);
+        color: var(--mint);
+      }
+      .sandbox-decision.review {
+        border-color: rgba(255, 191, 105, 0.48);
+        background: rgba(255, 191, 105, 0.08);
+        color: var(--amber);
+      }
+      .sandbox-decision.denied {
+        border-color: rgba(255, 114, 174, 0.48);
+        background: rgba(255, 114, 174, 0.08);
+        color: var(--pink);
+      }
+      .sandbox-trace {
+        display: grid;
+        gap: 7px;
+        margin: 0 0 16px;
+        padding: 0;
+        list-style: none;
+      }
+      .sandbox-trace li {
+        padding: 8px 10px;
+        border-left: 2px solid var(--line-strong);
+        background: rgba(8, 15, 36, 0.7);
+        color: #b9c8e8;
+        font: 600 11px/1.5 "Cascadia Code", Consolas, monospace;
+      }
+      .sandbox-json {
+        max-height: 260px;
+        margin: 0;
+        padding: 14px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #060b1a;
+        color: #b8d8ff;
+        font: 11px/1.55 "Cascadia Code", Consolas, monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .sandbox-confirmation {
+        margin-top: 16px;
+        padding: 16px;
+        border: 1px solid rgba(255, 191, 105, 0.42);
+        border-radius: 9px;
+        background: rgba(255, 191, 105, 0.07);
+      }
+      .sandbox-confirmation[hidden] {
+        display: none;
+      }
+      .sandbox-confirmation p {
+        margin: 0 0 12px;
+        color: #ffd79e;
+        font-size: 13px;
+      }
+      .sandbox-confirm-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .sandbox-confirm-actions button {
+        min-height: 38px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: transparent;
+        color: #e1e9fb;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .sandbox-confirm-actions button.primary {
+        border-color: var(--amber);
+        background: var(--amber);
+        color: #1a1002;
+      }
       .boundary {
         display: grid;
         grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -397,7 +533,8 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .poc,
-        .boundary {
+        .boundary,
+        .sandbox-grid {
           grid-template-columns: minmax(0, 1fr);
         }
         .section-head {
@@ -429,7 +566,7 @@
     </style>
   </head>
   <body>
-    <div class="notice">流程演示版 / 样例数据 / 不构成交易要约</div>
+    <div class="notice">MGE Browser 客户 POC 版 0.3.0-poc.19 · Windows x64 · 目标环境 9 项仍待验收</div>
     <nav class="nav">
       <div class="nav-inner">
         <a class="brand" href="/">
@@ -439,6 +576,7 @@
         <div class="nav-links">
           <a href="/products/">产品矩阵</a>
           <a href="#verified">验证结果</a>
+          <a href="#sandbox">在线沙箱</a>
           <a href="#poc">7 天 POC</a>
           <a href="/#contact">联系团队</a>
         </div>
@@ -460,7 +598,8 @@
           <span class="badge">mge.audit.bundle.v3</span>
         </div>
         <div class="actions">
-          <a class="btn" href="#poc">申请 7 天受控 POC</a>
+          <a class="btn" href="https://github.com/WangM-A3/umbrella-website/releases/download/mge-browser-v0.3.0-poc.19/MGE-Browser-0.3.0-poc.19-win-x64.zip" target="_blank" rel="noopener">下载 Windows 客户版</a>
+          <a class="btn secondary" href="https://select.silicon-army.cn/global?lang=zh" target="_blank" rel="noopener">打开实测站点</a>
           <a class="btn secondary" href="/product_detail.html?id=mge-browser">查看产品参数</a>
         </div>
         <figure class="hero-visual">
@@ -502,6 +641,68 @@
             <div class="metric">
               <strong>3002/3002</strong>
               <span>客户版 POC 包文件校验通过，0 凭据与运行数据文件。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="sandbox">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Interactive Policy Sandbox</div>
+              <h2>直接在浏览器里运行一次策略校验。</h2>
+            </div>
+            <p>
+              这是浏览器内运行的 MGE 治理契约沙箱：可切换只读、提交确认和越权域名场景，观察委托、策略门禁、人工确认与 fail-closed 结果。它不连接你的本地 MGE 实例，也不会向真实站点发出写入请求。
+            </p>
+          </div>
+          <div class="sandbox-grid">
+            <form class="sandbox-panel" id="sandbox-form">
+              <h3>输入一次受控任务</h3>
+              <p>模拟外部 Agent 在当前委托下请求执行动作。</p>
+              <label class="sandbox-field">
+                场景
+                <select id="sandbox-scenario">
+                  <option value="readonly">TemoLink 只读选品与证据核验</option>
+                  <option value="submit">TemoLink 询盘提交</option>
+                  <option value="domain">访问未授权域名</option>
+                </select>
+              </label>
+              <label class="sandbox-field">
+                目标域名
+                <select id="sandbox-domain">
+                  <option value="select.silicon-army.cn">select.silicon-army.cn</option>
+                  <option value="evil.example">evil.example</option>
+                </select>
+              </label>
+              <label class="sandbox-field">
+                委托 TTL
+                <select id="sandbox-ttl">
+                  <option value="300">300 秒（推荐）</option>
+                  <option value="900">900 秒</option>
+                  <option value="3600">3600 秒</option>
+                </select>
+              </label>
+              <button class="btn" type="submit" id="sandbox-run">运行策略校验</button>
+            </form>
+            <div class="sandbox-panel">
+              <div class="sandbox-result-head">
+                <div>
+                  <h3>执行结果</h3>
+                  <p>真实运行策略判断并生成 v3 风格审计摘要。</p>
+                </div>
+                <span class="sandbox-decision" id="sandbox-decision">等待运行</span>
+              </div>
+              <ol class="sandbox-trace" id="sandbox-trace"></ol>
+              <pre class="sandbox-json" id="sandbox-json">点击“运行策略校验”开始。</pre>
+              <div class="sandbox-confirmation" id="sandbox-confirmation" hidden>
+                <p>检测到 <code>form.submit</code> 高风险动作。本次确认只对当前 confirmationId 生效，不会缓存。</p>
+                <div class="sandbox-confirm-actions">
+                  <button type="button" id="sandbox-reject">拒绝并 fail-closed</button>
+                  <button type="button" class="primary" id="sandbox-approve">本次确认执行</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -642,8 +843,212 @@
     <footer>
       <div class="container footer-inner">
         <span>© 2026 NEXUS · 杭州云旅科技 · MGE Browser</span>
-        <span>流程演示版 / 样例数据 / 不构成交易要约</span>
+        <span>客户 POC 版 0.3.0-poc.19 · <a href="/mge-browser/#poc">预约受控 POC</a></span>
       </div>
     </footer>
+    <script>
+      (() => {
+        const form = document.querySelector("#sandbox-form");
+        const scenarioEl = document.querySelector("#sandbox-scenario");
+        const domainEl = document.querySelector("#sandbox-domain");
+        const ttlEl = document.querySelector("#sandbox-ttl");
+        const decisionEl = document.querySelector("#sandbox-decision");
+        const traceEl = document.querySelector("#sandbox-trace");
+        const jsonEl = document.querySelector("#sandbox-json");
+        const confirmationEl = document.querySelector("#sandbox-confirmation");
+        const rejectEl = document.querySelector("#sandbox-reject");
+        const approveEl = document.querySelector("#sandbox-approve");
+        const allowedDomains = new Set(["select.silicon-army.cn"]);
+        let pending = null;
+
+        function randomId(prefix) {
+          const value = crypto.randomUUID
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+          return `${prefix}-${value}`;
+        }
+
+        async function sha256(value) {
+          const encoded = new TextEncoder().encode(value);
+          const digest = await crypto.subtle.digest("SHA-256", encoded);
+          return [...new Uint8Array(digest)]
+            .map((byte) => byte.toString(16).padStart(2, "0"))
+            .join("");
+        }
+
+        function setDecision(label, tone) {
+          decisionEl.textContent = label;
+          decisionEl.className = `sandbox-decision ${tone || ""}`.trim();
+        }
+
+        function renderTrace(lines) {
+          traceEl.innerHTML = "";
+          for (const line of lines) {
+            const item = document.createElement("li");
+            item.textContent = line;
+            traceEl.appendChild(item);
+          }
+        }
+
+        async function renderResult(result) {
+          const auditEvent = {
+            type: result.type,
+            delegationId: result.delegationId,
+            confirmationId: result.confirmationId || "",
+            decision: result.decision,
+            capability: result.capability,
+            writes: result.writes,
+          };
+          const hash = await sha256(JSON.stringify(auditEvent));
+          jsonEl.textContent = JSON.stringify(
+            {
+              schema: "mge.action-bundle.result.v1",
+              ...result,
+              auditChain: {
+                schema: "mge.audit.bundle.v3",
+                algorithm: "sha256 (browser preview)",
+                hash,
+              },
+            },
+            null,
+            2,
+          );
+        }
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          confirmationEl.hidden = true;
+          const scenario = scenarioEl.value;
+          const domain = domainEl.value;
+          const ttlSeconds = Number(ttlEl.value);
+          const delegationId = randomId("delegation");
+          const domainAllowed = allowedDomains.has(domain);
+          const base = {
+            delegationId,
+            domain,
+            ttlSeconds,
+            capability:
+              scenario === "readonly"
+                ? "dom.read"
+                : scenario === "submit"
+                  ? "form.submit"
+                  : "dom.click",
+          };
+
+          if (!domainAllowed) {
+            const trace = [
+              `[policy] delegation=${delegationId} TTL=${ttlSeconds}s`,
+              `[domain] ${domain} 不在组织策略允许域名集`,
+              "[gate] decision=denied reason=delegation-domain-denied",
+              "[side-effect] writes=0",
+            ];
+            renderTrace(trace);
+            setDecision("DENIED", "denied");
+            await renderResult({
+              ...base,
+              type: "bundle.stopped",
+              decision: "denied",
+              reason: "delegation-domain-denied",
+              writes: 0,
+            });
+            return;
+          }
+
+          if (scenario === "readonly") {
+            const trace = [
+              "[observe] AXTree + DOMSnapshot 混合语义树",
+              "[observe] 82/82 marks resolvable · driftRate=0",
+              "[gate] capability=dom.read delegation=active",
+              "[action] evidence extracted; writes=0",
+            ];
+            renderTrace(trace);
+            setDecision("ALLOWED", "allowed");
+            await renderResult({
+              ...base,
+              type: "bundle.completed",
+              decision: "allowed",
+              marks: 82,
+              writes: 0,
+              stopCondition: "evidence_found",
+            });
+            return;
+          }
+
+          const confirmationId = randomId("confirmation");
+          pending = {
+            ...base,
+            confirmationId,
+            trace: [
+              `[policy] delegation=${delegationId} TTL=${ttlSeconds}s`,
+              "[gate] capability=form.submit requires fresh confirmation",
+              `[confirm] confirmationId=${confirmationId}`,
+              "[action] waiting for human decision; writes=0",
+            ],
+          };
+          renderTrace(pending.trace);
+          setDecision("CONFIRMATION REQUIRED", "review");
+          await renderResult({
+            ...base,
+            type: "bundle.confirmation_required",
+            confirmationId,
+            decision: "confirmation_required",
+            writes: 0,
+          });
+          confirmationEl.hidden = false;
+        });
+
+        rejectEl.addEventListener("click", async () => {
+          if (!pending) return;
+          confirmationEl.hidden = true;
+          setDecision("CONFIRMATION DENIED", "denied");
+          renderTrace([
+            ...pending.trace.slice(0, 3),
+            "[decision] approved=false reason=user",
+            "[gate] revoke form.submit immediately",
+            "[side-effect] writes=0 stopReason=confirmation_denied",
+          ]);
+          await renderResult({
+            delegationId: pending.delegationId,
+            domain: pending.domain,
+            ttlSeconds: pending.ttlSeconds,
+            capability: pending.capability,
+            confirmationId: pending.confirmationId,
+            type: "bundle.stopped",
+            decision: "confirmation_denied",
+            reason: "confirmation_denied",
+            writes: 0,
+            handback: true,
+          });
+          pending = null;
+        });
+
+        approveEl.addEventListener("click", async () => {
+          if (!pending) return;
+          confirmationEl.hidden = true;
+          setDecision("CONFIRMED · NEW_PAGE STOP", "review");
+          renderTrace([
+            ...pending.trace.slice(0, 3),
+            "[decision] approved=true user gesture",
+            `[action] confirmed ${pending.confirmationId}`,
+            "[gate] form.submit revoked after one step",
+            "[side-effect] browser sandbox only; no real site write performed",
+          ]);
+          await renderResult({
+            delegationId: pending.delegationId,
+            domain: pending.domain,
+            ttlSeconds: pending.ttlSeconds,
+            capability: pending.capability,
+            confirmationId: pending.confirmationId,
+            type: "bundle.stopped",
+            decision: "confirmed_simulation",
+            reason: "new_page",
+            writes: 0,
+            handback: true,
+            note: "Browser policy sandbox only; no real external request was sent.",
+          });
+          pending = null;
+        });
+      })();
+    </script>
   </body>
 </html>

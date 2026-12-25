@@ -103,12 +103,52 @@ try {
     await page.goto(`${baseUrl}/mge-browser/`, { waitUntil: "networkidle" });
     const landing = await page.evaluate(() => ({
       title: document.title,
-      notice: document.querySelector(".notice")?.textContent?.trim() || "",
+      statusBar: document.querySelector(".notice")?.textContent?.trim() || "",
       heading: document.querySelector("h1")?.textContent?.trim() || "",
       imageLoaded: (() => {
         const image = document.querySelector(".hero-visual img");
         return Boolean(image && image.complete && image.naturalWidth > 0);
       })(),
+      oldDisclaimerAbsent: !(document.body.innerText || "").includes(
+        "流程演示版 / 样例数据 / 不构成交易要约",
+      ),
+      downloadLink: [...document.querySelectorAll("a")].some(
+        (link) =>
+          link.href.includes(
+            "github.com/WangM-A3/umbrella-website/releases/download",
+          ) && link.textContent.includes("下载 Windows 客户版"),
+      ),
+      externalSiteLink: [...document.querySelectorAll("a")].some(
+        (link) =>
+          link.href === "https://select.silicon-army.cn/global?lang=zh",
+      ),
+      overflow:
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth + 1,
+    }));
+    await page.selectOption("#sandbox-scenario", "submit");
+    await page.click("#sandbox-run");
+    await page.waitForSelector("#sandbox-confirmation:not([hidden])");
+    const sandboxPending = await page.evaluate(
+      () => document.querySelector("#sandbox-decision")?.textContent?.trim() || "",
+    );
+    await page.click("#sandbox-reject");
+    await page.waitForFunction(() =>
+      document
+        .querySelector("#sandbox-decision")
+        ?.textContent?.includes("CONFIRMATION DENIED"),
+    );
+    const sandbox = await page.evaluate(() => ({
+      decision: document
+        .querySelector("#sandbox-decision")
+        ?.textContent?.trim() || "",
+      failClosed:
+        (document.querySelector("#sandbox-json")?.textContent || "").includes(
+          "confirmation_denied",
+        ) &&
+        (document.querySelector("#sandbox-json")?.textContent || "").includes(
+          '"writes": 0',
+        ),
       overflow:
         document.documentElement.scrollWidth >
         document.documentElement.clientWidth + 1,
@@ -138,7 +178,10 @@ try {
     );
     const detail = await page.evaluate(() => ({
       hasMge: (document.body.innerText || "").includes("MGE Browser"),
-      hasNotice: (document.body.innerText || "").includes(
+      hasPocStatus: (document.body.innerText || "").includes(
+        "MGE Browser 客户 POC 版 0.3.0-poc.19",
+      ),
+      oldDisclaimerAbsent: !(document.body.innerText || "").includes(
         "流程演示版 / 样例数据 / 不构成交易要约",
       ),
       pocCta: [...document.querySelectorAll("a")].some(
@@ -159,6 +202,8 @@ try {
     reports.push({
       viewport: viewport.name,
       landing,
+      sandboxPending,
+      sandbox,
       products,
       detail,
       consoleErrors,
@@ -174,14 +219,24 @@ try {
 const passed = reports.every(
   (report) =>
     report.landing.title.includes("MGE Browser") &&
-    report.landing.notice === "流程演示版 / 样例数据 / 不构成交易要约" &&
+    report.landing.statusBar.includes(
+      "MGE Browser 客户 POC 版 0.3.0-poc.19",
+    ) &&
     report.landing.heading === "MGE Browser" &&
     report.landing.imageLoaded &&
+    report.landing.oldDisclaimerAbsent &&
+    report.landing.downloadLink &&
+    report.landing.externalSiteLink &&
     !report.landing.overflow &&
+    report.sandboxPending === "CONFIRMATION REQUIRED" &&
+    report.sandbox.decision === "CONFIRMATION DENIED" &&
+    report.sandbox.failClosed &&
+    !report.sandbox.overflow &&
     report.products.hasMge &&
     !report.products.overflow &&
     report.detail.hasMge &&
-    report.detail.hasNotice &&
+    report.detail.hasPocStatus &&
+    report.detail.oldDisclaimerAbsent &&
     report.detail.pocCta &&
     report.detail.fullPageLink &&
     !report.detail.overflow &&
